@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌌 NASA APOD - Proyecto API</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Menú de navegación -->
+  <header>
+    <nav class="navbar">
+      <h1>🚀 APOD Explorer</h1>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#foto-dia">Foto del día</a></li>
+        <li><a href="#buscar-fecha">Buscar por fecha</a></li>
+        <li><a href="#aleatorias">Aleatorias</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Sección inicio -->
+  <section id="inicio" class="seccion inicio">
+    <h2>Bienvenido a APOD Explorer</h2>
+    <p>Explora las increíbles fotos del espacio que NASA comparte todos los días gracias a su API <b>Astronomy Picture of the Day</b>.</p>
+  </section>
+
+  <!-- Foto del día -->
+  <section id="foto-dia" class="seccion">
+    <h2>📸 Foto del día</h2>
+    <div id="apod-dia" class="contenedor-cards"></div>
+  </section>
+
+  <!-- Buscar por fecha -->
+  <section id="buscar-fecha" class="seccion">
+    <h2>📅 Buscar foto por fecha</h2>
+    <input type="date" id="input-fecha">
+    <button onclick="buscarPorFecha()">Buscar</button>
+    <div id="apod-fecha" class="contenedor-cards"></div>
+  </section>
+
+  <!-- Fotos aleatorias -->
+  <section id="aleatorias" class="seccion">
+    <h2>🎲 Fotos aleatorias</h2>
+    <input type="number" id="input-cantidad" placeholder="Cantidad de fotos" min="1" max="10">
+    <button onclick="buscarAleatorias()">Generar</button>
+    <div id="apod-aleatorias" class="contenedor-cards"></div>
+  </section>
+
+  <footer>
+    <p>✨ Proyecto API NASA - 2025 | Hecho con 💜</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
