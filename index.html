@@ -1,95 +1,40 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>APOD Explorer — Trabajo Práctico</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Imágenes NASA - APOD</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="brand">
-      <h1>APOD Explorer</h1>
-      <p class="tag">NASA — Astronomy Picture of the Day</p>
-    </div>
-
-    <nav class="main-nav" aria-label="Navegación principal">
-      <button data-section="home" class="nav-btn active">Inicio</button>
-      <button data-section="by-date" class="nav-btn">Foto por fecha</button>
-      <button data-section="random" class="nav-btn">Fotos aleatorias</button>
-      <button data-section="gallery" class="nav-btn">Galería</button>
-    </nav>
+  <header>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/NASA_logo.svg" alt="Logo NASA" class="logo">
+    <h1>Galería Espacial - NASA APOD</h1>
   </header>
 
   <main>
-  
-    <section id="home" class="panel active">
-      <h2>Foto del día</h2>
-      <div id="today-container" class="cards" aria-live="polite"></div>
-      <div class="controls">
-        <button id="refresh-today" class="btn">Actualizar</button>
-      </div>
+
+    <section>
+      <h2>Buscar imagen por fecha</h2>
+      <input type="date" id="fecha">
+      <button id="btnBuscar">Buscar</button>
+      <div id="resultadoFecha" class="contenedor"></div>
     </section>
 
-   
-    <section id="by-date" class="panel">
-      <h2>Buscar por fecha</h2>
-      <form id="date-form" class="form-row" onsubmit="return false;">
-        <label>
-          Selecciona fecha:
-          <input type="date" id="date-input" max="" />
-        </label>
-        <button id="fetch-date" class="btn">Buscar</button>
-      </form>
-      <div id="date-result" class="cards"></div>
-    </section>
 
-   
-    <section id="random" class="panel">
-      <h2>Fotos aleatorias</h2>
-      <form id="random-form" class="form-row" onsubmit="return false;">
-        <label>
-          Cantidad (1-10):
-          <input type="number" id="count-input" min="1" max="10" value="3" />
-        </label>
-        <button id="fetch-random" class="btn">Obtener</button>
-      </form>
-      <div id="random-result" class="cards"></div>
-    </section>
-
-    
-    <section id="gallery" class="panel">
-      <h2>Galería</h2>
-      <p class="muted">Últimas consultas guardadas en el historial local (localStorage).</p>
-      <div id="gallery-grid" class="masonry"></div>
+    <section>
+      <h2>Imágenes aleatorias</h2>
+      <label for="cantidad">Cantidad (1 a 4):</label>
+      <input type="number" id="cantidad" min="1" max="4">
+      <button id="btnAleatorias">Mostrar</button>
+      <div id="resultadoAleatorio" class="contenedor"></div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <small>Trabajo práctico — APOD API • Instituto Visión Tecnológica • 5to - 2025</small>
-    <div class="footer-actions">
-      <label class="theme-toggle">
-        <input type="checkbox" id="theme-switch" />
-        Modo suave
-      </label>
-    </div>
+  <footer>
+    <button id="btnModo">Cambiar a modo claro</button>
   </footer>
 
-  <template id="card-template">
-    <article class="card">
-      <div class="media"></div>
-      <div class="card-body">
-        <h3 class="title"></h3>
-        <p class="date small"></p>
-        <p class="desc"></p>
-        <div class="card-actions">
-          <a class="btn btn-small view-link" target="_blank" rel="noopener">Abrir</a>
-          <a class="btn btn-small download-link" download>Descargar</a>
-        </div>
-      </div>
-    </article>
-  </template>
-
-  <script src="script.js" defer></script>
+  <script src="script.js"></script>
 </body>
 </html>
